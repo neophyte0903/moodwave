@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2B6CB0;
+  --color-secondary: #F6AD55;
+  --color-accent: #E53E3E;
+  --color-dark-bg: #1A202C;
+  --color-light-bg: #F7FAFC;
+}
+
+@layer utilities {
+  .comic-panel {
+    @apply border-4 border-black dark:border-white shadow-[8px_8px_0_0_rgba(0,0,0,1)] dark:shadow-[8px_8px_0_0_rgba(255,255,255,1)] relative overflow-hidden bg-white dark:bg-gray-800;
+  }
+  .action-lines {
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(229, 62, 62, 0.1) 10px,
+      rgba(229, 62, 62, 0.1) 20px
+    );
+  }
+  .halftone-bg {
+    background-image: 
+      radial-gradient(var(--color-secondary) 15%, transparent 16%),
+      radial-gradient(var(--color-secondary) 15%, transparent 16%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    opacity: 0.05;
+  }
+}
+
+body {
+  @apply bg-light-bg dark:bg-dark-bg text-black dark:text-white transition-colors duration-300 min-h-screen relative font-sans;
+}
+
+/* Impact font emulation */
+.font-bangers {
+  font-family: 'Bangers', 'Comic Sans MS', 'Impact', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 2px black;
+  color: white;
+}
